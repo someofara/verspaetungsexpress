@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Train Delay Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚂 Train Delay Tracker</h1>
+            <p>Real-time delay tracking for German train stations</p>
+        </header>
+
+        <main>
+            <div class="controls">
+                <div class="input-group">
+                    <label for="citySelect">Select City:</label>
+                    <select id="citySelect">
+                        <option value="">Choose a city...</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="dateInput">Date (shows current delays):</label>
+                    <input type="date" id="dateInput" disabled>
+                </div>
+
+                <button id="calculateBtn" class="btn-primary">Get Current Delays</button>
+            </div>
+
+            <div id="results" class="results hidden">
+                <h2>Results for <span id="resultCity"></span></h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalDelayMinutes">0</div>
+                        <div class="stat-label">Total Delay (minutes)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalDelayHours">0</div>
+                        <div class="stat-label">Total Delay (hours)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="delayedTrains">0</div>
+                        <div class="stat-label">Delayed Trains</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="avgDelay">0</div>
+                        <div class="stat-label">Avg Delay (min)</div>
+                    </div>
+                </div>
+
+                <div class="delay-details">
+                    <h3>Delay Breakdown</h3>
+                    <div id="delayList"></div>
+                </div>
+            </div>
+
+            <div class="add-delay-section" style="display: none;">
+                <h3>Add New Delay Entry</h3>
+                <div class="form-grid">
+                    <input type="text" id="newCity" placeholder="City">
+                    <input type="text" id="newTrainNumber" placeholder="Train Number">
+                    <input type="number" id="newDelay" placeholder="Delay (minutes)">
+                    <input type="date" id="newDate">
+                    <input type="text" id="newReason" placeholder="Reason (optional)">
+                    <button id="addDelayBtn" class="btn-secondary">Add Delay</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
